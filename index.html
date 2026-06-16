@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videojuegos: Ventajas y Desventajas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(239, 35, 60, 0.35), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(0, 78, 146, 0.45), transparent 32%),
+                linear-gradient(135deg, #07142d 0%, #0b2b63 52%, #f8fbff 52%, #ffffff 100%);
+            color: #10213f;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 46px 18px 32px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(2rem, 6vw, 4.2rem);
+            letter-spacing: 0;
+            text-transform: uppercase;
+            text-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        header p {
+            max-width: 760px;
+            margin: 14px auto 0;
+            font-size: 1.08rem;
+            line-height: 1.6;
+        }
+
+        .header-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 18px auto 0;
+        }
+
+        .header-badge {
+            background: #ffffff;
+            color: #004e92;
+            border: 2px solid #ef233c;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: 900;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+        }
+
+        .hero-image {
+            width: min(960px, calc(100% - 32px));
+            height: clamp(220px, 38vw, 420px);
+            margin: 10px auto 0;
+            border: 4px solid #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .container {
+            width: min(1100px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 16px 0 42px;
+        }
+
+        .section-title {
+            margin: 34px 0 14px;
+            color: #ffffff;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 0;
+            background: linear-gradient(90deg, #ef233c, #004e92);
+            border-radius: 8px;
+            padding: 12px 16px;
+            box-shadow: 0 12px 28px rgba(0, 25, 80, 0.18);
+        }
+
+        .intro {
+            background: rgba(255, 255, 255, 0.94);
+            border: 3px solid #ffffff;
+            border-left: 10px solid #ef233c;
+            border-radius: 8px;
+            box-shadow: 0 18px 45px rgba(0, 25, 80, 0.18);
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .intro h2,
+        .panel h2 {
+            margin: 0 0 10px;
+            color: #004e92;
+            font-size: 1.65rem;
+        }
+
+        .intro p {
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 8px;
+            padding: 22px;
+            box-shadow: 0 18px 42px rgba(0, 25, 80, 0.16);
+            border-top: 8px solid #004e92;
+        }
+
+        .panel-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin: 0 0 18px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid #ffffff;
+            box-shadow: 0 12px 24px rgba(0, 25, 80, 0.14);
+        }
+
+        .panel-image img,
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .panel.danger {
+            border-top-color: #ef233c;
+        }
+
+        .panel.danger h2 {
+            color: #d90429;
+        }
+
+        .click-note {
+            margin: 0 0 16px;
+            color: #42526e;
+            font-weight: 700;
+        }
+
+        details {
+            margin: 12px 0;
+            border: 2px solid #d7e7ff;
+            border-radius: 8px;
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        details[open] {
+            border-color: #004e92;
+            box-shadow: 0 10px 22px rgba(0, 78, 146, 0.16);
+        }
+
+        .danger details[open] {
+            border-color: #ef233c;
+            box-shadow: 0 10px 22px rgba(239, 35, 60, 0.14);
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 15px 16px;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: #07142d;
+            font-weight: 800;
+            user-select: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            display: grid;
+            place-items: center;
+            flex: 0 0 30px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #004e92;
+            color: #ffffff;
+            font-size: 1.25rem;
+        }
+
+        .danger summary::after {
+            background: #ef233c;
+        }
+
+        details[open] summary::after {
+            content: "-";
+        }
+
+        details p {
+            margin: 0;
+            padding: 0 16px 16px;
+            color: #33415c;
+            line-height: 1.6;
+        }
+
+        .reflections {
+            margin-top: 22px;
+            background: #07142d;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 18px 42px rgba(0, 25, 80, 0.24);
+        }
+
+        .reflections h2 {
+            margin: 0 0 10px;
+            color: #ffffff;
+        }
+
+        .reflection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .reflection-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.24);
+            border-radius: 8px;
+            padding: 18px;
+        }
+
+        .reflection-card h3 {
+            margin: 0 0 8px;
+            color: #ffffff;
+        }
+
+        .reflection-card p {
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .sources {
+            margin-top: 22px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 8px;
+            padding: 24px;
+            border-left: 10px solid #004e92;
+            box-shadow: 0 18px 42px rgba(0, 25, 80, 0.16);
+        }
+
+        .sources h2 {
+            margin: 0 0 12px;
+            color: #004e92;
+        }
+
+        .sources ul {
+            margin: 0;
+            padding-left: 20px;
+            line-height: 1.7;
+        }
+
+        .sources a {
+            color: #d90429;
+            font-weight: 800;
+        }
+
+        .gallery {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .gallery-card {
+            min-height: 190px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid #ffffff;
+            box-shadow: 0 14px 32px rgba(0, 25, 80, 0.2);
+            background: #ffffff;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #ef233c, #004e92);
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        footer span {
+            display: block;
+            margin: 4px 0;
+        }
+
+        @media (max-width: 760px) {
+            header {
+                padding-top: 34px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .reflection-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Videojuegos y Adicci&oacute;n</h1>
+    <p>Una mirada clara a lo bueno, lo riesgoso y las decisiones inteligentes para jugar sin perder el control.</p>
+    <div class="header-info">
+        <span class="header-badge">CECyTE 08 La Trinitaria Chiapas</span>
+        <span class="header-badge">Cultura Digital</span>
+        <span class="header-badge">Profesor: Jos&eacute; Angel Lucanor V&aacute;zquez</span>
+        <span class="header-badge">Equipo Gamer</span>
+        <span class="header-badge">Fecha: 15/06/26</span>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=80" alt="Setup gamer con pantallas y controles de videojuegos">
+    </div>
+</header>
+
+<main class="container">
+    <h2 class="section-title">Secci&oacute;n 1: tecnolog&iacute;a cotidiana</h2>
+    <section class="intro">
+        <h2>Tecnolog&iacute;a cotidiana</h2>
+        <p>
+            La tecnolog&iacute;a cotidiana es el conjunto de herramientas digitales que usamos todos los d&iacute;as para estudiar, comunicarnos,
+            entretenernos y resolver tareas. Incluye celulares, computadoras, internet, aplicaciones, redes sociales y videojuegos.
+            Su uso puede facilitar la vida, pero tambi&eacute;n necesita responsabilidad para no afectar la salud, el tiempo y la convivencia.
+        </p>
+    </section>
+
+    <h2 class="section-title">Secci&oacute;n 2: uso responsable de videojuegos</h2>
+    <section class="intro">
+        <h2>Jugar tambi&eacute;n requiere equilibrio</h2>
+        <p>
+            Los videojuegos pueden ser divertidos, creativos y sociales, pero cuando se usan sin l&iacute;mites tambi&eacute;n pueden afectar el sue&ntilde;o,
+            la escuela, la salud y las relaciones. Haz clic en cada tema para descubrir m&aacute;s informaci&oacute;n.
+        </p>
+    </section>
+
+    <h2 class="section-title">Secci&oacute;n 3: ventajas y desventajas</h2>
+    <section class="grid">
+        <article class="panel">
+            <div class="panel-image">
+                <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=80" alt="Persona jugando videojuegos con un control">
+            </div>
+            <h2>Ventajas</h2>
+            <p class="click-note">Haz clic en cada ventaja para ver m&aacute;s.</p>
+
+            <details>
+                <summary>Los videojuegos mejoran la coordinaci&oacute;n</summary>
+                <p>Muchos videojuegos entrenan reflejos, precisi&oacute;n y coordinaci&oacute;n mano-ojo porque exigen reaccionar r&aacute;pido a enemigos, obst&aacute;culos o misiones.</p>
+            </details>
+
+            <details>
+                <summary>Los videojuegos desarrollan estrategia</summary>
+                <p>Los videojuegos de aventura, deportes o estrategia ayudan a planear rutas, administrar recursos, resolver problemas y tomar decisiones bajo presi&oacute;n.</p>
+            </details>
+
+            <details>
+                <summary>Los videojuegos impulsan la creatividad</summary>
+                <p>Crear mundos, personalizar personajes y construir historias dentro de un videojuego permite imaginar soluciones nuevas y expresar ideas propias.</p>
+            </details>
+
+            <details>
+                <summary>Los videojuegos conectan con otras personas</summary>
+                <p>Cuando se juega con respeto, los videojuegos en l&iacute;nea pueden fortalecer amistades, comunicaci&oacute;n y trabajo en equipo.</p>
+            </details>
+
+            <details>
+                <summary>Los videojuegos ayudan a relajarse</summary>
+                <p>Jugar videojuegos por tiempos moderados puede reducir el estr&eacute;s y servir como descanso despu&eacute;s de estudiar, entrenar o cumplir responsabilidades.</p>
+            </details>
+        </article>
+
+        <article class="panel danger">
+            <div class="panel-image">
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80" alt="Jugador frente a una pantalla de videojuegos">
+            </div>
+            <h2>Desventajas</h2>
+            <p class="click-note">Haz clic en cada riesgo para ver m&aacute;s.</p>
+
+            <details>
+                <summary>Los videojuegos pueden causar adicci&oacute;n</summary>
+                <p>El problema aparece cuando jugar videojuegos se vuelve m&aacute;s importante que dormir, estudiar, convivir o cuidar la salud. Ah&iacute; es necesario poner l&iacute;mites.</p>
+            </details>
+
+            <details>
+                <summary>Los videojuegos pueden afectar la escuela</summary>
+                <p>Si se juegan videojuegos durante muchas horas, puede faltar tiempo para tareas, lectura, proyectos y concentraci&oacute;n en clases.</p>
+            </details>
+
+            <details>
+                <summary>Los videojuegos pueden reducir la actividad f&iacute;sica</summary>
+                <p>Pasar demasiado tiempo sentado jugando videojuegos puede provocar cansancio, mala postura y menos energ&iacute;a para deportes u otras actividades.</p>
+            </details>
+
+            <details>
+                <summary>Los videojuegos pueden alterar el sue&ntilde;o</summary>
+                <p>Jugar videojuegos de noche o justo antes de dormir puede hacer que el cerebro siga activo, dificultando descansar bien.</p>
+            </details>
+
+            <details>
+                <summary>Los videojuegos pueden exponer a contenido inapropiado</summary>
+                <p>Algunos videojuegos o chats en l&iacute;nea pueden incluir violencia, lenguaje ofensivo o personas desconocidas. Es importante revisar la clasificaci&oacute;n y cuidar la privacidad.</p>
+            </details>
+        </article>
+    </section>
+
+    <h2 class="section-title">Secci&oacute;n 4: reflexiones</h2>
+    <section class="reflections">
+        <h2>Reflexiones finales</h2>
+        <div class="reflection-grid">
+            <article class="reflection-card">
+                <h3>Reflexi&oacute;n 1</h3>
+                <p>
+                    Los videojuegos forman parte de la tecnolog&iacute;a cotidiana y pueden ser una herramienta divertida para aprender, convivir y desarrollar habilidades.
+                    Sin embargo, cuando se usan sin horarios, pueden afectar el sue&ntilde;o, la escuela, la salud y la convivencia familiar.
+                </p>
+            </article>
+
+            <article class="reflection-card">
+                <h3>Reflexi&oacute;n 2</h3>
+                <p>
+                    Jugar no es malo cuando existe equilibrio. Lo importante es organizar el tiempo, cumplir responsabilidades, descansar la vista y no dejar que una partida sea m&aacute;s importante que la familia, la escuela o el bienestar personal.
+                </p>
+            </article>
+
+            <article class="reflection-card">
+                <h3>Reflexi&oacute;n 3</h3>
+                <p>
+                    La tecnolog&iacute;a debe ayudarnos a crecer, no controlarnos. Si una persona siente que no puede dejar de jugar videojuegos, pedir apoyo a tiempo es una decisi&oacute;n responsable y valiente.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <h2 class="section-title">Secci&oacute;n 5: im&aacute;genes</h2>
+    <section class="gallery" aria-label="Galer&iacute;a de videojuegos">
+        <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1556438064-2d7646166914?auto=format&fit=crop&w=700&q=80" alt="Control de videojuegos iluminado">
+        </div>
+        <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=700&q=80" alt="Consola y controles de videojuegos">
+        </div>
+        <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=80" alt="M&aacute;quinas arcade de videojuegos">
+        </div>
+    </section>
+
+    <h2 class="section-title">Secci&oacute;n 6: fuentes</h2>
+    <section class="sources">
+        <h2>Fuentes</h2>
+        <ul>
+            <li><a href="https://www.who.int/standards/classifications/frequently-asked-questions/gaming-disorder" target="_blank" rel="noopener">Organizaci&oacute;n Mundial de la Salud: Gaming disorder</a></li>
+            <li><a href="https://www.aap.org/en/patient-care/media-and-children/" target="_blank" rel="noopener">American Academy of Pediatrics: Media and Children</a></li>
+            <li><a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash: im&aacute;genes de videojuegos utilizadas en la p&aacute;gina</a></li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <span>P&aacute;gina escolar sobre videojuegos, tecnolog&iacute;a cotidiana y uso responsable.</span>
+</footer>
+
+</body>
+</html>
